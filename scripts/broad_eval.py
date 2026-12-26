@@ -55,20 +55,31 @@ def main():
         "--prior", action="store_true", help="Retrospective 2026 sensitivity only"
     )
     parser.add_argument("--short", action="store_true")
+    parser.add_argument(
+        "--later", action="store_true", help="Use the frozen second-half 2026 protocol"
+    )
     args = parser.parse_args()
+    if args.later:
+        args.short = True
     if args.short and args.prior:
         parser.error("different studies")
     root = args.root
     plan = json.loads((root / "design.json").read_text())
     year = "26" if args.prior else "24"
     cohort = "tuesday24" if args.short else "holdout" + year
+    if args.later:
+        cohort = "later26"
     pins = json.loads(Path(f"configs/{cohort}.json").read_text())
     if args.short:
-        rule = json.loads(Path("configs/refinement.json").read_text())
+        rule = json.loads(
+            Path(
+                "configs/later26_plan.json" if args.later else "configs/refinement.json"
+            ).read_text()
+        )
         if sorted(pins) != rule["days"]:
             raise ValueError("unexpected dates")
         plan = dict(seeds=[rule["seed"]], repeat=rule["repeats"], **rule)
-        year = "short"
+        year = "later26" if args.later else "short"
     if not args.short and not args.prior and sorted(pins) != DATES:
         raise ValueError("unexpected date selection")
     folder = Path("experiments") / cohort

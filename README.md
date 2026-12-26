@@ -4,7 +4,7 @@
 
 **Can a neural network speed up Heston calibration without sacrificing pricing accuracy?** QuantVol tests this on historical NIFTY options. It fits the model on a subset of strikes, then independently reprices the remaining strikes with QuantLib.
 
-[Research paper (PDF)](paper/QuantVol-research.pdf) | [300 recorded trials](docs/broad_results.json) | [Learning notebooks](notebooks) | [Installation](docs/17_installation_and_usage.md)
+[Open the interactive results dashboard](https://jkthunder279.github.io/QuantVol/) | [Research paper (PDF)](paper/QuantVol-research.pdf) | [300 recorded trials](docs/broad_results.json) | [Learning notebooks](notebooks) | [Installation](docs/17_installation_and_usage.md)
 
 ## What the experiments found
 
@@ -20,9 +20,13 @@ The neural fit ran faster on every date in the primary comparison, but missed th
 
 RMSE is in index points. The primary study used second Wednesdays in July through December 2024. The hybrid study used fourth Tuesdays in the same months. The two hybrid runs reused the same observations. Times are medians over per-date medians and exclude loading weights and independent scoring. The first hybrid run overlapped a native build. Compare methods within each row. [Read the limitations](docs/16_limitations.md).
 
+## Independent follow-up
+
+The frozen hybrid method scored 2.99353 points median held-out RMSE on six first Wednesdays from July through December 2026, essentially matching direct calibration. Its median runtime was 422.14 ms versus 384.60 ms direct, even though it was faster on four dates. Both methods reached the solver limit on some trials. The original joint criterion failed on this period. [Follow-up trials and archive hashes](docs/later_results.json).
+
 ## Verify the evidence in seconds
 
-From the repository root, use Python 3.12. This checks completeness, timing, repricing summaries and convergence against the 300 saved trials using only the standard library. It does not retrain models or require market files.
+From the repository root, use Python 3.12. This checks completeness, timing, repricing summaries and convergence against the 300 original trials and 60 follow-up trials using only the standard library. It does not retrain models or require market files.
 
 ```sh
 python -I scripts/verify_results.py

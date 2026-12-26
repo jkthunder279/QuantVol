@@ -81,6 +81,13 @@ def main():
                 f"  {method:10} {rmse:8.5f} points  {seconds * 1000:7.2f} ms  final convergence {success}"
             )
     print(f"Verified {total} recorded trials.")
+    later = json.loads(
+        (Path(__file__).resolve().parents[1] / "docs/later_results.json").read_text()
+    )
+    _, wins, passed = verify(later, True)
+    print(
+        f"Verified {len(later['trials'])} additional frozen validation trials. Faster on {wins}/6 dates. Criterion met: {passed}."
+    )
 
 
 if __name__ == "__main__":

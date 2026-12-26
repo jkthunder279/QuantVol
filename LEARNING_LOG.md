@@ -595,3 +595,14 @@ The container job validated Compose, built and started the image and ran python 
 ## QV-16 | GitHub Actions runtime warning, 26 December 2026
 
 The hosted checks passed on 5c79a18, but GitHub warned that older actions required a runtime fallback. Verified the Node 24 runtime in each official action manifest and pinned checkout, setup-python and setup-node to full release commit IDs in .github/workflows/test.yml. The test commands, inputs and research results remain unchanged. The live badge on the README reports the latest check status.
+
+### QV-16 verification receipt
+Public main at https://github.com/jkthunder279/QuantVol is commit 579f31ed5ea37aff0a7ae8a0353af3dbcc65333e. Hosted run https://github.com/jkthunder279/QuantVol/actions/runs/51903799974 passed the Python, native, frontend and Docker Compose checks without the previous runtime annotation. The curated checkout is output/github/QuantVol. The 140 tracked files matched output/QuantVol-source-20261226T053534Z.zip with SHA-256 749d66a8f2abdcc574e86ce278fa0d81561515de63347f823bfff55600df4c17. The main branch bundle is output/QuantVol-579f31e.bundle. All protected hashes matched. No raw market archive, private model weights or personal project brief was published.
+
+## Frozen July to December 2026 validation and public dashboard
+
+The protocol in configs/later26_plan.json retained the seed 42 checkpoint, 12 warm-start evaluations, 148 exact evaluations and five repetitions. Six first Wednesdays were chosen before looking at the new market chains. Each archive came from the NSE derivatives archive and was verified by date and checksum (configs/later26.json). Running python -m scripts.broad_eval experiments/broad-20261224T042130Z --later produced evallater26-20261226T132616Z. The checkpoint fingerprint matched the original experiment. All six samples met the contract limits.
+
+Across 60 timed fits the direct and hybrid median QuantLib RMSE values were 2.99352633 and 2.99352659. Median times were 384.60 and 422.14 ms. The hybrid won on 4/6 paired dates. Final-stage success counts out of 30 were 25 direct and 25 hybrid. The frozen criterion failed and all trials remain included. Each score takes the root mean square over withheld strike residuals. Timing is aggregated within each date and then over dates. Results depend on these six historical sessions and this computer.
+
+docs/index.html and docs/studies.js let readers select studies and candidates and inspect date-level results using aggregate JSON on GitHub Pages. The hosted view reads published measurements. Live Python pricing and simulations are available through the Docker application. Verify the records with python -I scripts/verify_results.py.

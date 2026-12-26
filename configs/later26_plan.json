@@ -1,0 +1,15 @@
+{
+  "days": [
+    "2026-07-01",
+    "2026-08-05",
+    "2026-09-02",
+    "2026-10-07",
+    "2026-11-04",
+    "2026-12-02"
+  ],
+  "budget": 160,
+  "warm": 12,
+  "repeats": 5,
+  "seed": 42,
+  "criterion": "complete six dates, both exact stages converged on every repeat, median daily RMSE ratio <=1.05, lower median latency. Report paired per-date ratios and wins."
+}

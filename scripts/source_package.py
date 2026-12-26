@@ -10,9 +10,9 @@ FILES = """
 quantvol/*.py scripts/*.py scripts/*.cjs tests/*.py cpp/*.cpp cpp/CMakeLists.txt
 frontend/*.tsx frontend/*.css frontend/package*.json frontend/lessons.json
 frontend/tsconfig.json frontend/index.html frontend/*.ts frontend/*.mjs
-paper/*.tex paper/QuantVol-research.pdf docs/latency.svg docs/*.md docs/validation_2026.json docs/broad_results.json
+paper/*.tex paper/QuantVol-research.pdf docs/.nojekyll docs/index.html docs/studies.js docs/later_results.json docs/latency.svg docs/*.md docs/validation_2026.json docs/broad_results.json
 configs/research.yaml configs/holdout24.json configs/holdout26.json
-configs/refinement.json configs/tuesday24.json notebooks/*.ipynb
+configs/refinement.json configs/tuesday24.json configs/later26_plan.json configs/later26.json notebooks/*.ipynb
 .github/workflows/test.yml requirements.txt requirements-win-py312.lock pyproject.toml
 Dockerfile docker-compose.yml .gitignore .dockerignore .env.example
 README.md LEARNING_LOG.md PROBLEMS.md RESEARCH.md
