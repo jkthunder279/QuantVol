@@ -1,0 +1,8 @@
+# Limits of inference
+The original pilot used one date and two short maturities. The later studies cover 249 sessions in 2025 plus 12 selected dates in 2024 and six in 2026. Short maturities and an assumed rate still limit inference on long-run variance. The median forward uses all matched pairs including some test strikes. Holdout scores are conditional on this estimated forward. These are retrospective same-day calibrations. The 2024 observations were collected after the later periods, so they cannot establish prospective forecasting ability.
+
+The Fourier reference is numerical. Truncation, branches and inversion in low-vega wings matter. A second grid tests convergence only at sampled points. The transform implementation restricts κ above ρξ. QE uses trapezoidal variance without martingale correction. Simulation intervals cover sampling error, not discretization bias.
+
+The network is trained on a fixed strike and maturity grid with synthetic parameters. Test surfaces are disjoint but share contract coordinates. The shifted set changes initial variance only. Soft penalties permit violations between points. The Jacobian condition number depends on parameter units. Five CPU timing repeats do not estimate a reliable tail distribution.
+
+Simulated hedges use a tradable asset and proportional costs. The separate futures ledger assumes a single matched future, fractional lots and proportional basis sensitivity. Eleven monthly simulations used historical marks. Excluding the April parity failure may bias results. The ledger cannot establish realized execution, roll costs, margin requirements or liquidity. The API is local, with in-memory jobs. CUDA training was verified on a laptop RTX 3050. The Docker image still requires validation on a Docker host.

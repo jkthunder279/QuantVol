@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,booktabs,hyperref}
+\hypersetup{hidelinks}
+\title{Neural Acceleration of Stochastic Volatility Models for Arbitrage-Aware Options Pricing, Calibration and Dynamic Hedging}
+\author{QuantVol research project}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A neural implied-volatility surrogate attained 0.1105 volatility percentage points of mean absolute error on synthetic test surfaces. Its fit on 100 NIFTY options produced held-out price RMSE of 51.20 index points under Fourier repricing, versus 2.01 for direct calibration. Exact refinement recovered the fit at higher latency. The 2025 extension covers 249 sessions. The restricted neural fits had higher median errors on seven eligible monthly observations.
+\end{abstract}
+\section{Introduction}
+A pricing engine is called repeatedly when inferring latent variance dynamics from traded contracts. The relationship between forward approximation error and the quality of the inverse solution motivates this experiment.
+\section{Problem statement}
+For premiums $y_i$, parameters $p=(v_0,\kappa,\theta,\xi,\rho)$ and valuation map $P$, minimize the sum of squared training residuals. Score every returned vector with the same numerical Heston pricer on held-out strikes. Compare elapsed time only alongside exact-model error.
+\section{Literature review}
+Black and Scholes \cite{bs} obtain a replication value under constant volatility. Heston \cite{he} allows correlated variance risk. Cui et al.\ \cite{cui} study efficient nonlinear least squares. Horvath et al.\ \cite{nn} motivate learning the forward map. We use scalar-contract inference batched across a chain. Gatheral and Jacquier \cite{svi} give arbitrage-free surface constructions. Our raw SVI fits have weaker sampled checks. The frictional setting in Buehler et al.\ \cite{deep} motivates accounting for trading costs, although we do not learn a trading policy.
+\section{Mathematical foundations}
+Under the pricing measure,
+\[
+ dS/S=(r-q)dt+\sqrt{v}\,dW_s,\quad dv=\kappa(\theta-v)dt+\xi\sqrt{v}\,dW_v,\quad d[W_s,W_v]=\rho dt.
+\]
+With maturity $T$, discount $D=e^{-rT}$ and log-moneyness $k=\log(K/F)$, define $c=C/(DF)$. Black inversion solves $c=N(d_1)-e^kN(d_2)$ with $d_1=-k/(\sigma\sqrt T)+\sigma\sqrt T/2$ and $d_2=d_1-\sigma\sqrt T$.
+\section{Classical pricing methods}
+The log-forward transform $\phi(u)=\exp(A+Bv_0)$ starts from $A=B=0$ and satisfies
+\[
+ B'=\xi^2 B^2/2+(i\rho\xi u-\kappa)B-(u^2+iu)/2,\quad A'=\kappa\theta B.
+\]
+We evaluate the decaying exponential solution using the principal square root. Fourier inversion gives
+\[
+ C/D=(F-K)/2+\frac1\pi\int_0^\infty\Re\left[e^{-iuk}\frac{F\phi(u-i)-K\phi(u)}{iu}\right]du.
+\]
+A second contour and QuantLib provide numerical checks. The maximum discrepancy across nine QuantLib cases was below $5.4\times10^{-8}$. Simulation uses full truncation Euler and quadratic-exponential transitions \cite{qe}.
+\section{Heston calibration methodology}
+The lower and upper bounds for nonlinear least squares were
+\[
+  (0.003,0.5,0.005,0.1,-0.95),\quad (0.16,5,0.16,1,0.2).
+\] Initialization was $(.012,2,.025,.35,-.5)$. The nominal evaluation allowance was 80, divided equally between surrogate and exact stages for hybrid. Numerical Jacobian evaluations add calls. Final prices used 320 nodes and an extended cutoff compared with 192 during optimization.
+\section{Neural network architecture}
+A seven-input network takes $p,k,T$. Hidden widths are 128, 256, 256 and 128 with SiLU activations and a positive Softplus output. A residual alternative adds the first hidden vector before the last activation. AdamW with cosine decay ran for 22 epochs, using training-only feature moments and validation MAE for checkpoint selection.
+\section{Financial consistency constraints}
+For adjacent normalized strikes let $s_j=\Delta c_j/\Delta e^{k_j}$. Penalize squared positive parts of violations of $-1\le s_j\le0$, increasing slopes, call bounds and nondecreasing total variance at fixed $k$. A common weight of 0.1 multiplies the mean penalty. The test uses 61 log strikes and 20 maturities per held-out vector with a $10^{-5}$ tolerance.
+\section{Experimental design}
+The supplied NSE derivatives bhavcopy dated 15 December 2025 provided closing prices. For each of 23 and 30 December we took 25 matched strikes and estimated $F$ by median parity on nine nearby pairs assuming a continuous 5.5\% rate. Every fifth distinct strike was held out, yielding 80 training contracts and 20 evaluation contracts. Forwards condition on the full market. The synthetic experiment shuffled 3,200 Sobol parameter vectors before assigning entire surfaces. Of 384,000 observations, 333,415 passed bounds, grid and vega filters. Training used 268,568, validation 20,566, testing 20,282 and shifted testing 23,999.
+\section{Results}
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Method & Held-out RMSE & Median ms & p95 ms\\\midrule
+Fitted constant &5.704&---&---\\
+Maturity constants &5.604&---&---\\
+Raw SVI &2.292&---&---\\
+Classical Heston &2.012&163.26&176.49\\
+Neural &51.202&159.08&167.98\\
+Hybrid &2.012&253.54&284.18\\\bottomrule
+\end{tabular}
+\end{center}
+Both variance parameters reached lower bounds in neural calibration. Classical $\kappa$ reached its upper bound. The classical raw Jacobian condition number was about 268,000. Holding out the later maturity increased classical RMSE to 40.026.
+\section{Statistical analysis}
+A descriptive bootstrap resampled complete test surfaces 2,000 times. The central 95\% interval for MLP IV MAE was 0.1023 to 0.1196 percentage points. The shifted test increased MAE to 0.8523 points. The constrained variant reduced grid violations from 126 to 125 of 244,000 points. This one-point difference provides little evidence of a general effect. Five timing repeats measure local variability only.
+\section{Computational performance}
+On the Windows CPU setup, ten warmed 128-strike batches yielded median times of 1.0005 ms for NumPy, 0.4339 ms for single-thread C++ and 0.29025 ms for four OpenMP threads. Native discrepancy was below $2.4\times10^{-16}$. Float32 neural prediction and Black conversion took 0.8244 ms. Integration, loading and diagnostics change the end-to-end comparison.
+\section{Hedging evaluation}
+For 128 simulated risk-neutral paths and 20 rebalances over a quarter-year, proportional cost 0.0002, the short-call terminal RMSE was 5.442 unhedged, 0.967 under Black delta, 1.048 under fixed-variance Heston delta and 1.048 under neural delta with fallback. This is a tradable-asset simulation with observable variance.
+\section{Exploratory local follow-up}
+The broad training set contained only 14 accepted rows of 108 candidates with $v_0\le .015$, $\theta\le .02$, $T\le .04$ and $|k|\le .04$. At the original neural optimum the maximum 320-node discrepancy against QuantLib was 4.372 index points. Increasing to 768 nodes and cutoff $500/\sqrt{T}$ reduced it below 0.00029. Direct network discrepancies reached 100.11 points.
+
+We restricted $v_0$ to $[.003,.025]$, $\theta$ to $[.005,.06]$, $|k|\le .04$ and $T\in[.02,.06]$. An initial local experiment failed in seven of eight fits (test IV MAE above 0.12 in decimal units). We then predicted IV as $\sqrt{v_0}$ times a positive network output and scaled squared error by $1/v_0$. The same synthetic test was reused during this exploratory redesign. On 512 fresh off-grid contracts priced independently with QuantLib, the original model and the scaled models (seeds 42 and 43) had IV MAE of 1.2293, 0.0930 and 0.0936 percentage points. The local consistency grid flagged zero of 70,308 checks even at zero penalty. No effect was measurable at weights 0.1 and 1.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Local method & QuantLib RMSE & Median ms & 95th percentile ms\\\midrule
+Classical & 1.966 & 602.14 & 619.40\\
+Neural 42 & 1.940 & 209.81 & 236.04\\
+Neural 43 & 2.338 & 208.14 & 224.68\\
+Hybrid 42 & 1.966 & 698.89 & 778.66\\
+Hybrid 43 & 1.966 & 456.93 & 490.95\\\bottomrule
+\end{tabular}
+\end{center}
+Five interleaved warm repetitions used the same refined integration grid and restricted bounds. Elapsed times exclude checkpoint loading and independent QuantLib scoring. Other software was running. The original timings used different grids and loading conventions. These comparisons reuse the same market date that motivated the local design. They provide no future-date evidence. Run identifiers are scaled-20261223T164354Z and challenge-20261223T164738Z.
+\subsection{Synthetic recovery}
+For 32 independent synthetic chains generated with QuantLib, we compared five fits per chain. The direct median price error was below $10^{-8}$ per 100 units of forward. The neural medians were 0.00520 and 0.00401 for seeds 42 and 43. Small pricing residuals can coexist with substantial parameter errors, especially for mean reversion at short maturities. Double precision automatic differentiation reduced median solver times on this sample without reliably improving parameter recovery.
+\section{Retrospective NIFTY study for 2025}
+The pilot above used 15 December. We subsequently collected 249 daily F\&O archives, including the 1 February budget session and 21 October Muhurat session. We compared seven December files with the pinned public mirror byte for byte. The other weekday files rely on the mirror. The project records hashes and retains one edition per day. {NSE circulars CMTR65587 and FAOP65730. See the \href{https://www.nseindia.com/all-reports-derivatives}{exchange reports} and the \href{https://github.com/SantoshSrinivas79/NSE-FNO-Data-bank/tree/0e793a9aa7c0c6e0925cebfa90305ec9729ad11d/data/2025}{pinned archive mirror}.}
+
+Each daily fit starts from the same vector, withholds every fifth strike within expiry and uses 768 Fourier nodes. We cached parameter-independent phases. Across all 249 sessions, median held-out RMSE was 3.281 points and the 95th percentile was 8.85. Of these fits, 236 converged within the original budget of 80. Repeating the 13 remaining fits with a limit of 320 resolved all 13, changing each score by less than 0.0014 points. We retained the initial scores.
+
+\subsection{Restricted model comparison}
+Only 142 sessions fit the contract domain $0.02\le T\le0.06$ and $|\log(K/F)|\le0.04$. We compared frozen networks under common parameter bounds, repricing the fitted parameters in QuantLib. Each column below reports the median daily held-out RMSE in points. The monthly sample uses the first session of each month. The later sample uses eligible sessions after the pilot date.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Sample & Classical & Neural 42 & Neural 43\\\midrule
+Monthly (7 of 12) & 3.066 & 3.425 & 3.481\\
+Later (5 sessions) & 3.739 & 3.850 & 3.718\\\bottomrule
+\end{tabular}
+\end{center}
+The later sample is too small to rank the seeds reliably. These are same-day fits with forwards estimated using all strikes. Transfer to a future market regime remains untested. The GPU reduced median resident batch latency at 4096 rows (3.45 versus 41.54 ms on CPU) but increased it at 128 rows (3.57 versus 2.50 ms). This benchmark excludes optimization and data transfer.
+
+\subsection{Futures hedges and limitations}
+We simulated one short near-the-money call per month with 8 to 14 days to expiry. We rebalanced daily in the nearest traded future lasting through expiry, accruing cash at 5.5\% continuously and charging two basis points per futures turnover. A parity flag on 7 April excluded one path. For the other 11, median terminal cash was INR 1,402 with fractional lots and INR 451 with whole lots. The worst whole-lot loss was INR 40,152. Closing marks may be asynchronous. Margin, execution slippage and rolls are absent. Excluding stressed contracts may bias the estimates.
+
+\section{Conclusion}
+The local model narrowed the pilot error gap. Its limited coverage and mixed repricing results preclude a general acceleration claim. A prospective test should freeze the domain, record executable prices and use observed rates.
+
+\begin{thebibliography}{11}
+\bibitem{bs} F. Black and M. Scholes (1973). The Pricing of Options and Corporate Liabilities. Journal of Political Economy 81, 637--654.
+\bibitem{he} S. Heston (1993). A Closed-Form Solution for Options with Stochastic Volatility with Applications to Bond and Currency Options. Review of Financial Studies 6, 327--343.
+\bibitem{cui} Y. Cui, S. del Ba\~no Rollin and G. Germano. Full and fast calibration of the Heston stochastic volatility model. arXiv:1511.08718.
+\bibitem{nn} B. Horvath, A. Muguruza and M. Tomas. Deep Learning Volatility. arXiv:1901.09647.
+\bibitem{svi} J. Gatheral and A. Jacquier. Arbitrage-free SVI volatility surfaces. arXiv:1204.0646.
+\bibitem{deep} H. B\"uhler, L. Gonon, J. Teichmann and B. Wood. Deep Hedging. arXiv:1802.03042.
+\bibitem{qe} L. Andersen (2008). Simple and efficient simulation of the Heston stochastic volatility model. Journal of Computational Finance 11(3).
+\bibitem{glass} P. Glasserman. Monte Carlo Methods in Financial Engineering. Springer.
+\bibitem{shreve} S. Shreve. Stochastic Calculus for Finance II. Springer.
+\bibitem{hull} J. Hull. Options, Futures, and Other Derivatives. Pearson, 11th ed.
+\bibitem{gath} J. Gatheral. The Volatility Surface. Wiley.
+\end{thebibliography}
+\end{document}

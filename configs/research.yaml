@@ -1,0 +1,6 @@
+seed: 42
+size: research
+epochs: 22
+weight: 0.1
+day: "2025-12-15"
+models: [mlp, residual, constrained]

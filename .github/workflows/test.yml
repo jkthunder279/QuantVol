@@ -1,0 +1,40 @@
+name: checks
+"on": [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -I scripts/verify_results.py
+      - run: pip install -r requirements.txt
+      - run: cmake -S cpp -B build -Dpybind11_DIR=$(python -m pybind11 --cmakedir) -DCMAKE_BUILD_TYPE=Release && cmake --build build
+      - run: ruff check quantvol tests scripts
+      - run: mypy --ignore-missing-imports quantvol
+      - run: python -m pytest -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: cd frontend && npm ci && npx tsc && npx vite build
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify Compose configuration
+        run: docker compose config --quiet
+      - name: Build and smoke-test the dashboard and API without private data
+        run: |
+          set -eu
+          export QUANTVOL_PORT=18000
+          mkdir -p data models reports
+          trap 'docker compose logs; docker compose down' EXIT
+          docker compose up --build --wait --wait-timeout 180
+          python -m scripts.check_deployment http://127.0.0.1:18000 --empty

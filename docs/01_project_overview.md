@@ -1,0 +1,4 @@
+# Research question
+Given the same market contracts, bounded Heston parameters and optimizer budget, can an IV network recover equally good parameters in less time? Separate three decisions. First, measure the cost of a single batched valuation. Next, solve the inverse problem of inferring model parameters. Finally, revalue with Fourier integration and compare held-out contracts. The [report](../RESEARCH.md) shows why these decisions disagree.
+
+The repository keeps the observed market, synthetic training labels and simulated hedge paths separate. Follow the [architecture](04_system_architecture.md), then the [learning roadmap](18_learning_roadmap.md).

@@ -1,0 +1,8 @@
+services:
+  api:
+    build: .
+    ports: ["127.0.0.1:${QUANTVOL_PORT:-8000}:8000"]
+    volumes:
+      - ./data:/work/data:ro
+      - ./models:/work/models:ro
+      - ./reports:/work/reports:ro

@@ -1,0 +1,3484 @@
+{
+  "training": {
+    "dates": [
+      "2024-07-10",
+      "2024-08-14",
+      "2024-09-11",
+      "2024-10-09",
+      "2024-11-13",
+      "2024-12-11"
+    ],
+    "limits": [
+      [
+        0.003,
+        0.5,
+        0.005,
+        0.1,
+        -0.95
+      ],
+      [
+        0.16,
+        5.0,
+        0.16,
+        1.0,
+        0.2
+      ]
+    ],
+    "seeds": [
+      42,
+      43
+    ],
+    "device": "cuda",
+    "version": "2.6.0+cu124",
+    "epochs": 24,
+    "grid": [
+      -0.1,
+      -0.09000000000000001,
+      -0.08,
+      -0.07,
+      -0.060000000000000005,
+      -0.05,
+      -0.04000000000000001,
+      -0.03,
+      -0.020000000000000004,
+      -0.010000000000000009,
+      0.0,
+      0.009999999999999995,
+      0.01999999999999999,
+      0.03,
+      0.04000000000000001,
+      0.04999999999999999,
+      0.06,
+      0.07,
+      0.07999999999999999,
+      0.09,
+      0.1
+    ],
+    "terms": [
+      0.02,
+      0.03,
+      0.045,
+      0.06,
+      0.09,
+      0.13
+    ],
+    "budget": 160,
+    "repeat": 3,
+    "primary": "seed 42 neural vs direct, median per-date held-out QuantLib RMSE <= 1.05 x classical and lower median solver time, all final stages converged, all dates covered",
+    "secondary": "seed 43 and hybrid, descriptive"
+  },
+  "generation": {
+    "accepted": 229575,
+    "seconds": 23.216496400000324
+  },
+  "runs": {
+    "eval24-20261224T042303Z": {
+      "summary": {
+        "methods": {
+          "direct": {
+            "days": 6,
+            "complete": true,
+            "median_seconds": 0.15627724999831116,
+            "median_rmse": 3.8532904549282487,
+            "worst_rmse": 7.2433262497436655,
+            "final_success": true,
+            "all_stages": true,
+            "max_gap": 6.235296723389183e-10
+          },
+          "hybrid42": {
+            "days": 6,
+            "complete": true,
+            "median_seconds": 0.13403974999891943,
+            "median_rmse": 3.8524831500984544,
+            "worst_rmse": 7.243324117643523,
+            "final_success": false,
+            "all_stages": false,
+            "max_gap": 6.247660166991409e-10
+          },
+          "hybrid43": {
+            "days": 6,
+            "complete": true,
+            "median_seconds": 0.19164344999990135,
+            "median_rmse": 3.8523580289068904,
+            "worst_rmse": 7.243324963358507,
+            "final_success": false,
+            "all_stages": false,
+            "max_gap": 6.298250809777528e-10
+          },
+          "neural42": {
+            "days": 6,
+            "complete": true,
+            "median_seconds": 0.08623384999918926,
+            "median_rmse": 4.966682719512136,
+            "worst_rmse": 9.338265993453009,
+            "final_success": true,
+            "all_stages": true,
+            "max_gap": 6.25618667982053e-10
+          },
+          "neural43": {
+            "days": 6,
+            "complete": true,
+            "median_seconds": 0.07104934999915713,
+            "median_rmse": 4.394744131357621,
+            "worst_rmse": 7.637664295116433,
+            "final_success": true,
+            "all_stages": true,
+            "max_gap": 6.239844196898048e-10
+          }
+        },
+        "passed": false,
+        "synthetic": {
+          "42": {
+            "rows": 28802,
+            "iv_mae_pp": 0.1228657492467457,
+            "price_mae_per100": 0.006098229901138187,
+            "probes": 156416,
+            "flags": 8,
+            "checks": {
+              "monotone": {
+                "flags": 0,
+                "worst": 4.7774826086037485e-15,
+                "mean": 4.942394450571442e-19
+              },
+              "vertical": {
+                "flags": 0,
+                "worst": 0.0,
+                "mean": 0.0
+              },
+              "convex": {
+                "flags": 8,
+                "worst": 0.0007647756816208801,
+                "mean": 9.760362936539126e-09
+              },
+              "calendar": {
+                "flags": 0,
+                "worst": 0.0,
+                "mean": 0.0
+              },
+              "lower": {
+                "flags": 0,
+                "worst": 5.1279221195776324e-17,
+                "mean": 4.839303019571963e-21
+              },
+              "upper": {
+                "flags": 0,
+                "worst": 0.0,
+                "mean": 0.0
+              }
+            }
+          },
+          "43": {
+            "rows": 28802,
+            "iv_mae_pp": 0.11585211628700048,
+            "price_mae_per100": 0.005575124750442469,
+            "probes": 156416,
+            "flags": 6,
+            "checks": {
+              "monotone": {
+                "flags": 0,
+                "worst": 8.658918864733776e-15,
+                "mean": 5.229281087266981e-19
+              },
+              "vertical": {
+                "flags": 0,
+                "worst": 1.1324274851176597e-14,
+                "mean": 7.239844294174891e-20
+              },
+              "convex": {
+                "flags": 6,
+                "worst": 0.0018076357753612493,
+                "mean": 3.115726217264187e-08
+              },
+              "calendar": {
+                "flags": 0,
+                "worst": 0.0,
+                "mean": 0.0
+              },
+              "lower": {
+                "flags": 0,
+                "worst": 4.4666928073614246e-17,
+                "mean": 5.1525476924178004e-21
+              },
+              "upper": {
+                "flags": 0,
+                "worst": 0.0,
+                "mean": 0.0
+              }
+            }
+          }
+        }
+      },
+      "manifest": {
+        "raw": {
+          "2024-07-10": "39dacf9f57713fe1b7a2c7a235077482baf7951c1bae6d7445abf6d3cbf23ca6",
+          "2024-08-14": "b2d05151f0ef18cdb028dcd975b6b6dac3671e1e6ef5420cd0e1fbad6900f091",
+          "2024-09-11": "a834f9084a1acda661805cf0f1d765fe9f6747a114c87ee45b3a3cf4169f36ea",
+          "2024-10-09": "6b9217a0152b2844de6445da330985c9ff94330fef3658a16b1858d4323e518f",
+          "2024-11-13": "b5ac6c7a17c809e4a8a1fff3bd1439871eeda76aa8f31a6a70aaf3e79c922dd7",
+          "2024-12-11": "d820bdc35b47b23aed9862452f3169529c681393f820109da85c98e5ddf5aed3"
+        },
+        "models": {
+          "42": "00f461b9080eceb7e5750b5f7a4a0d076f6efc6ce57149812f061c9be1a4e58e",
+          "43": "5b1ba33a7ee903b1173b265bfeeecfb2aa570fefa093128aac8d9b2a9d2ef3cc"
+        },
+        "torch": "2.16.0+cpu",
+        "exploratory": false
+      },
+      "trials": [
+        {
+          "method": "direct",
+          "day": "2024-07-10",
+          "rep": 0,
+          "seconds": 0.09715700000015204,
+          "rmse": 7.2433262497436655,
+          "gap": 5.369855671233381e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2024-07-10",
+          "rep": 0,
+          "seconds": 0.18498449999970035,
+          "rmse": 7.637664295116433,
+          "gap": 5.521769708138891e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2024-07-10",
+          "rep": 0,
+          "seconds": 0.07941670000218437,
+          "rmse": 9.338265993453009,
+          "gap": 5.655635959556093e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2024-07-10",
+          "rep": 0,
+          "seconds": 0.21335110000291024,
+          "rmse": 7.243324963358507,
+          "gap": 5.554738891078159e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-07-10",
+          "rep": 0,
+          "seconds": 0.15176220000284957,
+          "rmse": 7.243324117643523,
+          "gap": 5.566107574850321e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-07-10",
+          "rep": 1,
+          "seconds": 0.08236000000033528,
+          "rmse": 7.2433262497436655,
+          "gap": 5.369855671233381e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2024-07-10",
+          "rep": 1,
+          "seconds": 0.28751760000159265,
+          "rmse": 7.243324963358507,
+          "gap": 5.554738891078159e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2024-07-10",
+          "rep": 1,
+          "seconds": 0.08808049999788636,
+          "rmse": 9.338265993453009,
+          "gap": 5.655635959556093e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2024-07-10",
+          "rep": 1,
+          "seconds": 0.151792699998623,
+          "rmse": 7.637664295116433,
+          "gap": 5.521769708138891e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-07-10",
+          "rep": 1,
+          "seconds": 0.15813139999954728,
+          "rmse": 7.243324117643523,
+          "gap": 5.566107574850321e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-07-10",
+          "rep": 2,
+          "seconds": 0.08381999999983236,
+          "rmse": 7.2433262497436655,
+          "gap": 5.369855671233381e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-07-10",
+          "rep": 2,
+          "seconds": 0.1555917000005138,
+          "rmse": 7.243324117643523,
+          "gap": 5.566107574850321e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2024-07-10",
+          "rep": 2,
+          "seconds": 0.2191120999996201,
+          "rmse": 7.243324963358507,
+          "gap": 5.554738891078159e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2024-07-10",
+          "rep": 2,
+          "seconds": 0.1583117999980459,
+          "rmse": 7.637664295116433,
+          "gap": 5.521769708138891e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2024-07-10",
+          "rep": 2,
+          "seconds": 0.07762500000171713,
+          "rmse": 9.338265993453009,
+          "gap": 5.655635959556093e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-08-14",
+          "rep": 0,
+          "seconds": 0.16762589999780175,
+          "rmse": 1.0217646964767855,
+          "gap": 5.197335894990829e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2024-08-14",
+          "rep": 0,
+          "seconds": 0.11705789999905392,
+          "rmse": 1.0217646707693413,
+          "gap": 5.162092975297128e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2024-08-14",
+          "rep": 0,
+          "seconds": 0.08768419999978505,
+          "rmse": 1.5792238855981668,
+          "gap": 5.257447810436133e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2024-08-14",
+          "rep": 0,
+          "seconds": 0.08332420000078855,
+          "rmse": 2.580527356594212,
+          "gap": 5.164793037693016e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-08-14",
+          "rep": 0,
+          "seconds": 0.11294019999695593,
+          "rmse": 1.021764698277164,
+          "gap": 5.198899089009501e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2024-08-14",
+          "rep": 1,
+          "seconds": 0.09199249999801395,
+          "rmse": 2.580527356594212,
+          "gap": 5.164793037693016e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2024-08-14",
+          "rep": 1,
+          "seconds": 0.11438279999856604,
+          "rmse": 1.0217646707693413,
+          "gap": 5.162092975297128e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-08-14",
+          "rep": 1,
+          "seconds": 0.16506510000181152,
+          "rmse": 1.0217646964767855,
+          "gap": 5.197335894990829e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-08-14",
+          "rep": 1,
+          "seconds": 0.11353949999829638,
+          "rmse": 1.021764698277164,
+          "gap": 5.198899089009501e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2024-08-14",
+          "rep": 1,
+          "seconds": 0.07758130000001984,
+          "rmse": 1.5792238855981668,
+          "gap": 5.257447810436133e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2024-08-14",
+          "rep": 2,
+          "seconds": 0.07281200000215904,
+          "rmse": 1.5792238855981668,
+          "gap": 5.257447810436133e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-08-14",
+          "rep": 2,
+          "seconds": 0.1671686999980011,
+          "rmse": 1.0217646964767855,
+          "gap": 5.197335894990829e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2024-08-14",
+          "rep": 2,
+          "seconds": 0.0916490999989037,
+          "rmse": 2.580527356594212,
+          "gap": 5.164793037693016e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-08-14",
+          "rep": 2,
+          "seconds": 0.11818870000206516,
+          "rmse": 1.021764698277164,
+          "gap": 5.198899089009501e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2024-08-14",
+          "rep": 2,
+          "seconds": 0.1172078000017791,
+          "rmse": 1.0217646707693413,
+          "gap": 5.162092975297128e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-09-11",
+          "rep": 0,
+          "seconds": 0.1066276999990805,
+          "rmse": 3.1315003869086926,
+          "gap": 5.019273885409348e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2024-09-11",
+          "rep": 0,
+          "seconds": 0.0761999000023934,
+          "rmse": 3.7196247882616036,
+          "gap": 5.015863280277699e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-09-11",
+          "rep": 0,
+          "seconds": 0.14538579999862122,
+          "rmse": 3.131499535188386,
+          "gap": 5.048832463216968e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2024-09-11",
+          "rep": 0,
+          "seconds": 0.15701819999958389,
+          "rmse": 3.131498658027195,
+          "gap": 5.064606511950842e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2024-09-11",
+          "rep": 0,
+          "seconds": 0.05464149999897927,
+          "rmse": 3.44421928215544,
+          "gap": 5.106528533360688e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2024-09-11",
+          "rep": 1,
+          "seconds": 0.05241970000133733,
+          "rmse": 3.44421928215544,
+          "gap": 5.106528533360688e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-09-11",
+          "rep": 1,
+          "seconds": 0.1113033000001451,
+          "rmse": 3.1315003869086926,
+          "gap": 5.019273885409348e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2024-09-11",
+          "rep": 1,
+          "seconds": 0.16582139999809442,
+          "rmse": 3.131498658027195,
+          "gap": 5.064606511950842e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-09-11",
+          "rep": 1,
+          "seconds": 0.14705939999839757,
+          "rmse": 3.131499535188386,
+          "gap": 5.048832463216968e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2024-09-11",
+          "rep": 1,
+          "seconds": 0.084595200001786,
+          "rmse": 3.7196247882616036,
+          "gap": 5.015863280277699e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-09-11",
+          "rep": 2,
+          "seconds": 0.10984909999751835,
+          "rmse": 3.1315003869086926,
+          "gap": 5.019273885409348e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-09-11",
+          "rep": 2,
+          "seconds": 0.14499350000187405,
+          "rmse": 3.131499535188386,
+          "gap": 5.048832463216968e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2024-09-11",
+          "rep": 2,
+          "seconds": 0.16417480000018259,
+          "rmse": 3.131498658027195,
+          "gap": 5.064606511950842e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2024-09-11",
+          "rep": 2,
+          "seconds": 0.08081859999947483,
+          "rmse": 3.7196247882616036,
+          "gap": 5.015863280277699e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2024-09-11",
+          "rep": 2,
+          "seconds": 0.054526200001419056,
+          "rmse": 3.44421928215544,
+          "gap": 5.106528533360688e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2024-10-09",
+          "rep": 0,
+          "seconds": 0.12606740000046557,
+          "rmse": 6.807949116883764,
+          "gap": 6.298250809777528e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-10-09",
+          "rep": 0,
+          "seconds": 0.1252502999996068,
+          "rmse": 6.807949073013634,
+          "gap": 6.247660166991409e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-10-09",
+          "rep": 0,
+          "seconds": 0.1082194000009622,
+          "rmse": 6.80794910440473,
+          "gap": 6.235296723389183e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2024-10-09",
+          "rep": 0,
+          "seconds": 0.06922259999919333,
+          "rmse": 7.600049085352768,
+          "gap": 6.25618667982053e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2024-10-09",
+          "rep": 0,
+          "seconds": 0.06154719999904046,
+          "rmse": 7.258611990252411,
+          "gap": 6.239844196898048e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-10-09",
+          "rep": 1,
+          "seconds": 0.12586079999891808,
+          "rmse": 6.807949073013634,
+          "gap": 6.247660166991409e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-10-09",
+          "rep": 1,
+          "seconds": 0.10657799999898998,
+          "rmse": 6.80794910440473,
+          "gap": 6.235296723389183e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2024-10-09",
+          "rep": 1,
+          "seconds": 0.06520430000091437,
+          "rmse": 7.600049085352768,
+          "gap": 6.25618667982053e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2024-10-09",
+          "rep": 1,
+          "seconds": 0.12453649999952177,
+          "rmse": 6.807949116883764,
+          "gap": 6.298250809777528e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2024-10-09",
+          "rep": 1,
+          "seconds": 0.06330489999891142,
+          "rmse": 7.258611990252411,
+          "gap": 6.239844196898048e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2024-10-09",
+          "rep": 2,
+          "seconds": 0.06351870000071358,
+          "rmse": 7.258611990252411,
+          "gap": 6.239844196898048e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-10-09",
+          "rep": 2,
+          "seconds": 0.1198313999993843,
+          "rmse": 6.807949073013634,
+          "gap": 6.247660166991409e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2024-10-09",
+          "rep": 2,
+          "seconds": 0.06649470000047586,
+          "rmse": 7.600049085352768,
+          "gap": 6.25618667982053e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2024-10-09",
+          "rep": 2,
+          "seconds": 0.1173501999983273,
+          "rmse": 6.807949116883764,
+          "gap": 6.298250809777528e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-10-09",
+          "rep": 2,
+          "seconds": 0.13259169999946607,
+          "rmse": 6.80794910440473,
+          "gap": 6.235296723389183e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-11-13",
+          "rep": 0,
+          "seconds": 0.33016349999888916,
+          "rmse": 4.575081374668112,
+          "gap": 6.213696224222076e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2024-11-13",
+          "rep": 0,
+          "seconds": 0.14622919999965234,
+          "rmse": 5.345268980559801,
+          "gap": 6.169500466057798e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2024-11-13",
+          "rep": 0,
+          "seconds": 0.47503059999871766,
+          "rmse": 4.573217399786586,
+          "gap": 6.246594352887769e-10,
+          "success": false,
+          "all_stages": false
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-11-13",
+          "rep": 0,
+          "seconds": 0.5503797999990638,
+          "rmse": 4.573465913288216,
+          "gap": 6.218670023372397e-10,
+          "success": false,
+          "all_stages": false
+        },
+        {
+          "method": "neural42",
+          "day": "2024-11-13",
+          "rep": 0,
+          "seconds": 0.1358817000000272,
+          "rmse": 6.213740650762668,
+          "gap": 6.17177420281223e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2024-11-13",
+          "rep": 1,
+          "seconds": 0.08355350000056205,
+          "rmse": 5.345268980559801,
+          "gap": 6.169500466057798e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-11-13",
+          "rep": 1,
+          "seconds": 0.3269507999975758,
+          "rmse": 4.575081374668112,
+          "gap": 6.213696224222076e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2024-11-13",
+          "rep": 1,
+          "seconds": 0.11478689999785274,
+          "rmse": 6.213740650762668,
+          "gap": 6.17177420281223e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-11-13",
+          "rep": 1,
+          "seconds": 0.5053942000013194,
+          "rmse": 4.573465913288216,
+          "gap": 6.218670023372397e-10,
+          "success": false,
+          "all_stages": false
+        },
+        {
+          "method": "hybrid43",
+          "day": "2024-11-13",
+          "rep": 1,
+          "seconds": 0.47087589999864576,
+          "rmse": 4.573217399786586,
+          "gap": 6.246594352887769e-10,
+          "success": false,
+          "all_stages": false
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-11-13",
+          "rep": 2,
+          "seconds": 0.5070231000026979,
+          "rmse": 4.573465913288216,
+          "gap": 6.218670023372397e-10,
+          "success": false,
+          "all_stages": false
+        },
+        {
+          "method": "neural42",
+          "day": "2024-11-13",
+          "rep": 2,
+          "seconds": 0.12231869999959599,
+          "rmse": 6.213740650762668,
+          "gap": 6.17177420281223e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2024-11-13",
+          "rep": 2,
+          "seconds": 0.4870453000003181,
+          "rmse": 4.573217399786586,
+          "gap": 6.246594352887769e-10,
+          "success": false,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-11-13",
+          "rep": 2,
+          "seconds": 0.3348626000006334,
+          "rmse": 4.575081374668112,
+          "gap": 6.213696224222076e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2024-11-13",
+          "rep": 2,
+          "seconds": 0.08743650000178604,
+          "rmse": 5.345268980559801,
+          "gap": 6.169500466057798e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-12-11",
+          "rep": 0,
+          "seconds": 0.2595515000029991,
+          "rmse": 1.6244866986542803,
+          "gap": 5.376534772949526e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2024-12-11",
+          "rep": 0,
+          "seconds": 0.06348159999834024,
+          "rmse": 1.6628446484054433,
+          "gap": 5.320970331013086e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-12-11",
+          "rep": 0,
+          "seconds": 0.14127430000007735,
+          "rmse": 1.6244867770658744,
+          "gap": 5.360760724215652e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2024-12-11",
+          "rep": 0,
+          "seconds": 0.2817566000012448,
+          "rmse": 1.6244871524727658,
+          "gap": 5.336460162652656e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2024-12-11",
+          "rep": 0,
+          "seconds": 0.10182709999935469,
+          "rmse": 3.31041674166545,
+          "gap": 5.265974323265254e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2024-12-11",
+          "rep": 1,
+          "seconds": 0.26997599999958766,
+          "rmse": 1.6244871524727658,
+          "gap": 5.336460162652656e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-12-11",
+          "rep": 1,
+          "seconds": 0.2573474000018905,
+          "rmse": 1.6244866986542803,
+          "gap": 5.376534772949526e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2024-12-11",
+          "rep": 1,
+          "seconds": 0.06451739999829442,
+          "rmse": 1.6628446484054433,
+          "gap": 5.320970331013086e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2024-12-11",
+          "rep": 1,
+          "seconds": 0.1082892999984324,
+          "rmse": 3.31041674166545,
+          "gap": 5.265974323265254e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-12-11",
+          "rep": 1,
+          "seconds": 0.1450287000006938,
+          "rmse": 1.6244867770658744,
+          "gap": 5.360760724215652e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2024-12-11",
+          "rep": 2,
+          "seconds": 0.07361370000216994,
+          "rmse": 1.6628446484054433,
+          "gap": 5.320970331013086e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2024-12-11",
+          "rep": 2,
+          "seconds": 0.12459829999716021,
+          "rmse": 3.31041674166545,
+          "gap": 5.265974323265254e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-12-11",
+          "rep": 2,
+          "seconds": 0.14282919999823207,
+          "rmse": 1.6244867770658744,
+          "gap": 5.360760724215652e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2024-12-11",
+          "rep": 2,
+          "seconds": 0.2579755999977351,
+          "rmse": 1.6244871524727658,
+          "gap": 5.336460162652656e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-12-11",
+          "rep": 2,
+          "seconds": 0.2584886999975424,
+          "rmse": 1.6244866986542803,
+          "gap": 5.376534772949526e-10,
+          "success": true,
+          "all_stages": true
+        }
+      ]
+    },
+    "eval26-20261224T042334Z": {
+      "summary": {
+        "methods": {
+          "direct": {
+            "days": 6,
+            "complete": true,
+            "median_seconds": 0.13999225000043225,
+            "median_rmse": 3.960153744159208,
+            "worst_rmse": 12.884087563667247,
+            "final_success": true,
+            "all_stages": true,
+            "max_gap": 1.9188348687748658e-09
+          },
+          "hybrid42": {
+            "days": 6,
+            "complete": true,
+            "median_seconds": 0.138577499999883,
+            "median_rmse": 3.9601538957187015,
+            "worst_rmse": 12.884022740499374,
+            "final_success": true,
+            "all_stages": false,
+            "max_gap": 1.9178969523636624e-09
+          },
+          "hybrid43": {
+            "days": 6,
+            "complete": true,
+            "median_seconds": 0.1422503499998129,
+            "median_rmse": 3.9589202645961556,
+            "worst_rmse": 12.884078568551502,
+            "final_success": false,
+            "all_stages": false,
+            "max_gap": 1.9160637521054014e-09
+          },
+          "neural42": {
+            "days": 6,
+            "complete": true,
+            "median_seconds": 0.07266874999913853,
+            "median_rmse": 6.185808333333165,
+            "worst_rmse": 15.189463738835238,
+            "final_success": true,
+            "all_stages": true,
+            "max_gap": 1.9295640640848433e-09
+          },
+          "neural43": {
+            "days": 6,
+            "complete": true,
+            "median_seconds": 0.06691085000056773,
+            "median_rmse": 4.243685538432319,
+            "worst_rmse": 12.113242531188899,
+            "final_success": true,
+            "all_stages": true,
+            "max_gap": 1.9086030533799203e-09
+          }
+        },
+        "passed": false
+      },
+      "manifest": {
+        "raw": {
+          "2026-01-07": "27db26aff59cb2b74b0693ed79c6baf4315f195834a9f48544c05b0b496bca67",
+          "2026-02-04": "5e80aadc26c306250b640cc00fcf4325db3bb67b0ca60846126c8cd62ed6ca7a",
+          "2026-03-04": "78af47913866eb727ef0139cf0741fc6210bd492d36b7bc6aa544efbaab4e23f",
+          "2026-06-03": "7d8fd12f8bd41a780de230f4f09978a0dddccf41d168e1019369a51e31cbeaed",
+          "2026-04-01": "b1d91ea94fc52bdd8d0e1712389bf44c32bc50d9d0f7ed2f77b7ee4e82b72ae2",
+          "2026-05-06": "b82d34a3e3d96ab80fe989549b1ba255ac435d7cc9ea053bb77a6bbf54144001"
+        },
+        "models": {
+          "42": "00f461b9080eceb7e5750b5f7a4a0d076f6efc6ce57149812f061c9be1a4e58e",
+          "43": "5b1ba33a7ee903b1173b265bfeeecfb2aa570fefa093128aac8d9b2a9d2ef3cc"
+        },
+        "torch": "2.16.0+cpu",
+        "exploratory": true
+      },
+      "trials": [
+        {
+          "method": "direct",
+          "day": "2026-01-07",
+          "rep": 0,
+          "seconds": 0.6835993000022427,
+          "rmse": 3.8435081120660017,
+          "gap": 4.1030645547834865e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2026-01-07",
+          "rep": 0,
+          "seconds": 0.11763839999912307,
+          "rmse": 3.962190808061456,
+          "gap": 4.1030645547834865e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2026-01-07",
+          "rep": 0,
+          "seconds": 0.2560724999966624,
+          "rmse": 4.676366092336516,
+          "gap": 4.163211997365579e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2026-01-07",
+          "rep": 0,
+          "seconds": 0.4601873000028718,
+          "rmse": 3.841040570024198,
+          "gap": 4.112123974664428e-10,
+          "success": false,
+          "all_stages": false
+        },
+        {
+          "method": "hybrid42",
+          "day": "2026-01-07",
+          "rep": 0,
+          "seconds": 0.519294900001114,
+          "rmse": 3.843508265117272,
+          "gap": 4.105338291537919e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2026-01-07",
+          "rep": 1,
+          "seconds": 0.6640193999992334,
+          "rmse": 3.8435081120660017,
+          "gap": 4.1030645547834865e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2026-01-07",
+          "rep": 1,
+          "seconds": 0.4567227000006824,
+          "rmse": 3.841040570024198,
+          "gap": 4.112123974664428e-10,
+          "success": false,
+          "all_stages": false
+        },
+        {
+          "method": "neural42",
+          "day": "2026-01-07",
+          "rep": 1,
+          "seconds": 0.24342880000040168,
+          "rmse": 4.676366092336516,
+          "gap": 4.163211997365579e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2026-01-07",
+          "rep": 1,
+          "seconds": 0.11708739999812678,
+          "rmse": 3.962190808061456,
+          "gap": 4.1030645547834865e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2026-01-07",
+          "rep": 1,
+          "seconds": 0.523113100000046,
+          "rmse": 3.843508265117272,
+          "gap": 4.105338291537919e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2026-01-07",
+          "rep": 2,
+          "seconds": 0.6973087999976997,
+          "rmse": 3.8435081120660017,
+          "gap": 4.1030645547834865e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2026-01-07",
+          "rep": 2,
+          "seconds": 0.6423995000004652,
+          "rmse": 3.843508265117272,
+          "gap": 4.105338291537919e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "hybrid43",
+          "day": "2026-01-07",
+          "rep": 2,
+          "seconds": 0.5492147000004479,
+          "rmse": 3.841040570024198,
+          "gap": 4.112123974664428e-10,
+          "success": false,
+          "all_stages": false
+        },
+        {
+          "method": "neural43",
+          "day": "2026-01-07",
+          "rep": 2,
+          "seconds": 0.1271311999989848,
+          "rmse": 3.962190808061456,
+          "gap": 4.1030645547834865e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2026-01-07",
+          "rep": 2,
+          "seconds": 0.2745141000013973,
+          "rmse": 4.676366092336516,
+          "gap": 4.163211997365579e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2026-02-04",
+          "rep": 0,
+          "seconds": 0.08960980000119889,
+          "rmse": 4.076799376252414,
+          "gap": 4.909637141281564e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2026-02-04",
+          "rep": 0,
+          "seconds": 0.09443839999948977,
+          "rmse": 4.076799959168113,
+          "gap": 4.888036642114457e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2026-02-04",
+          "rep": 0,
+          "seconds": 0.04685089999838965,
+          "rmse": 4.525180268803183,
+          "gap": 4.793037078343332e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2026-02-04",
+          "rep": 0,
+          "seconds": 0.05956430000151158,
+          "rmse": 9.435579285536457,
+          "gap": 4.881712811766192e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2026-02-04",
+          "rep": 0,
+          "seconds": 0.12716809999983525,
+          "rmse": 4.076799526320131,
+          "gap": 4.853291102335788e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2026-02-04",
+          "rep": 1,
+          "seconds": 0.07857380000132252,
+          "rmse": 9.435579285536457,
+          "gap": 4.881712811766192e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2026-02-04",
+          "rep": 1,
+          "seconds": 0.09530629999790108,
+          "rmse": 4.076799959168113,
+          "gap": 4.888036642114457e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2026-02-04",
+          "rep": 1,
+          "seconds": 0.07458549999864772,
+          "rmse": 4.076799376252414,
+          "gap": 4.909637141281564e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2026-02-04",
+          "rep": 1,
+          "seconds": 0.11697460000141291,
+          "rmse": 4.076799526320131,
+          "gap": 4.853291102335788e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2026-02-04",
+          "rep": 1,
+          "seconds": 0.04819309999948018,
+          "rmse": 4.525180268803183,
+          "gap": 4.793037078343332e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2026-02-04",
+          "rep": 2,
+          "seconds": 0.05127119999815477,
+          "rmse": 4.525180268803183,
+          "gap": 4.793037078343332e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2026-02-04",
+          "rep": 2,
+          "seconds": 0.08647489999930258,
+          "rmse": 4.076799376252414,
+          "gap": 4.909637141281564e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2026-02-04",
+          "rep": 2,
+          "seconds": 0.07070749999911641,
+          "rmse": 9.435579285536457,
+          "gap": 4.881712811766192e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2026-02-04",
+          "rep": 2,
+          "seconds": 0.1745362000001478,
+          "rmse": 4.076799526320131,
+          "gap": 4.853291102335788e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2026-02-04",
+          "rep": 2,
+          "seconds": 0.10360360000049695,
+          "rmse": 4.076799959168113,
+          "gap": 4.888036642114457e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2026-03-04",
+          "rep": 0,
+          "seconds": 0.08927979999862146,
+          "rmse": 12.884022740499374,
+          "gap": 1.2666987458942458e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2026-03-04",
+          "rep": 0,
+          "seconds": 0.05775139999968815,
+          "rmse": 15.189463738835238,
+          "gap": 1.306318608840229e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2026-03-04",
+          "rep": 0,
+          "seconds": 0.07746490000135964,
+          "rmse": 12.884087563667247,
+          "gap": 1.2670540172621259e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2026-03-04",
+          "rep": 0,
+          "seconds": 0.07805269999880693,
+          "rmse": 12.884078568551502,
+          "gap": 1.2674945537582971e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2026-03-04",
+          "rep": 0,
+          "seconds": 0.04344900000069174,
+          "rmse": 12.113242531188899,
+          "gap": 1.278749550692737e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2026-03-04",
+          "rep": 1,
+          "seconds": 0.041768499999307096,
+          "rmse": 12.113242531188899,
+          "gap": 1.278749550692737e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2026-03-04",
+          "rep": 1,
+          "seconds": 0.07392890000119223,
+          "rmse": 12.884022740499374,
+          "gap": 1.2666987458942458e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2026-03-04",
+          "rep": 1,
+          "seconds": 0.07561700000223937,
+          "rmse": 12.884078568551502,
+          "gap": 1.2674945537582971e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2026-03-04",
+          "rep": 1,
+          "seconds": 0.07554650000020047,
+          "rmse": 12.884087563667247,
+          "gap": 1.2670540172621259e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2026-03-04",
+          "rep": 1,
+          "seconds": 0.052136099999188446,
+          "rmse": 15.189463738835238,
+          "gap": 1.306318608840229e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2026-03-04",
+          "rep": 2,
+          "seconds": 0.07892130000254838,
+          "rmse": 12.884022740499374,
+          "gap": 1.2666987458942458e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2026-03-04",
+          "rep": 2,
+          "seconds": 0.07659309999871766,
+          "rmse": 12.884087563667247,
+          "gap": 1.2670540172621259e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2026-03-04",
+          "rep": 2,
+          "seconds": 0.07955369999763207,
+          "rmse": 12.884078568551502,
+          "gap": 1.2674945537582971e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2026-03-04",
+          "rep": 2,
+          "seconds": 0.05133109999951557,
+          "rmse": 15.189463738835238,
+          "gap": 1.306318608840229e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2026-03-04",
+          "rep": 2,
+          "seconds": 0.05565089999799966,
+          "rmse": 12.113242531188899,
+          "gap": 1.278749550692737e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2026-04-01",
+          "rep": 0,
+          "seconds": 0.18397909999839612,
+          "rmse": 3.827317941306303,
+          "gap": 1.9160637521054014e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2026-04-01",
+          "rep": 0,
+          "seconds": 0.14998689999993076,
+          "rmse": 3.8273180103061555,
+          "gap": 1.9178969523636624e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2026-04-01",
+          "rep": 0,
+          "seconds": 0.15368220000164,
+          "rmse": 3.8273180805297367,
+          "gap": 1.9188348687748658e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2026-04-01",
+          "rep": 0,
+          "seconds": 0.07462999999916065,
+          "rmse": 5.576148169718306,
+          "gap": 1.9295640640848433e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2026-04-01",
+          "rep": 0,
+          "seconds": 0.0798242000018945,
+          "rmse": 3.7910371020296383,
+          "gap": 1.9086030533799203e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2026-04-01",
+          "rep": 1,
+          "seconds": 0.1294004000010318,
+          "rmse": 3.8273180103061555,
+          "gap": 1.9178969523636624e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2026-04-01",
+          "rep": 1,
+          "seconds": 0.15119290000075125,
+          "rmse": 3.8273180805297367,
+          "gap": 1.9188348687748658e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2026-04-01",
+          "rep": 1,
+          "seconds": 0.07415860000037355,
+          "rmse": 5.576148169718306,
+          "gap": 1.9295640640848433e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2026-04-01",
+          "rep": 1,
+          "seconds": 0.16637059999993653,
+          "rmse": 3.827317941306303,
+          "gap": 1.9160637521054014e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2026-04-01",
+          "rep": 1,
+          "seconds": 0.05927489999885438,
+          "rmse": 3.7910371020296383,
+          "gap": 1.9086030533799203e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2026-04-01",
+          "rep": 2,
+          "seconds": 0.06209160000071279,
+          "rmse": 3.7910371020296383,
+          "gap": 1.9086030533799203e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2026-04-01",
+          "rep": 2,
+          "seconds": 0.16706519999934244,
+          "rmse": 3.8273180103061555,
+          "gap": 1.9178969523636624e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2026-04-01",
+          "rep": 2,
+          "seconds": 0.08571549999760464,
+          "rmse": 5.576148169718306,
+          "gap": 1.9295640640848433e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2026-04-01",
+          "rep": 2,
+          "seconds": 0.15269249999983003,
+          "rmse": 3.827317941306303,
+          "gap": 1.9160637521054014e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2026-04-01",
+          "rep": 2,
+          "seconds": 0.1560429999990447,
+          "rmse": 3.8273180805297367,
+          "gap": 1.9188348687748658e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2026-05-06",
+          "rep": 0,
+          "seconds": 0.2653829999981099,
+          "rmse": 3.2471795626099045,
+          "gap": 7.27482074580621e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2026-05-06",
+          "rep": 0,
+          "seconds": 0.0743228999999701,
+          "rmse": 3.4050691987551613,
+          "gap": 7.235030352603644e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2026-05-06",
+          "rep": 0,
+          "seconds": 0.26799469999969006,
+          "rmse": 3.247180088714755,
+          "gap": 7.247535904753022e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2026-05-06",
+          "rep": 0,
+          "seconds": 0.19680700000026263,
+          "rmse": 3.247179722120694,
+          "gap": 7.285052561201155e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2026-05-06",
+          "rep": 0,
+          "seconds": 0.14338149999821326,
+          "rmse": 3.6291596860271502,
+          "gap": 7.267999535542913e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2026-05-06",
+          "rep": 1,
+          "seconds": 0.07097770000109449,
+          "rmse": 3.4050691987551613,
+          "gap": 7.235030352603644e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2026-05-06",
+          "rep": 1,
+          "seconds": 0.26116190000175266,
+          "rmse": 3.2471795626099045,
+          "gap": 7.27482074580621e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2026-05-06",
+          "rep": 1,
+          "seconds": 0.14304270000138786,
+          "rmse": 3.6291596860271502,
+          "gap": 7.267999535542913e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2026-05-06",
+          "rep": 1,
+          "seconds": 0.18972819999908097,
+          "rmse": 3.247179722120694,
+          "gap": 7.285052561201155e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2026-05-06",
+          "rep": 1,
+          "seconds": 0.2804400999993959,
+          "rmse": 3.247180088714755,
+          "gap": 7.247535904753022e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2026-05-06",
+          "rep": 2,
+          "seconds": 0.19587070000125095,
+          "rmse": 3.247179722120694,
+          "gap": 7.285052561201155e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2026-05-06",
+          "rep": 2,
+          "seconds": 0.14920030000212137,
+          "rmse": 3.6291596860271502,
+          "gap": 7.267999535542913e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2026-05-06",
+          "rep": 2,
+          "seconds": 0.2729473999970651,
+          "rmse": 3.247180088714755,
+          "gap": 7.247535904753022e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2026-05-06",
+          "rep": 2,
+          "seconds": 0.264484999999695,
+          "rmse": 3.2471795626099045,
+          "gap": 7.27482074580621e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2026-05-06",
+          "rep": 2,
+          "seconds": 0.07324560000051861,
+          "rmse": 3.4050691987551613,
+          "gap": 7.235030352603644e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2026-06-03",
+          "rep": 0,
+          "seconds": 0.1263022999992245,
+          "rmse": 5.18099764514089,
+          "gap": 1.2985310604562983e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2026-06-03",
+          "rep": 0,
+          "seconds": 0.07581759999811766,
+          "rmse": 5.648099775164498,
+          "gap": 1.3010321708861738e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2026-06-03",
+          "rep": 0,
+          "seconds": 0.10223559999940335,
+          "rmse": 5.180997673809014,
+          "gap": 1.2948930816492066e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2026-06-03",
+          "rep": 0,
+          "seconds": 0.11813009999968926,
+          "rmse": 5.180997701547183,
+          "gap": 1.2980763131054118e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2026-06-03",
+          "rep": 0,
+          "seconds": 0.05635220000112895,
+          "rmse": 6.795468496948025,
+          "gap": 1.2930740922456607e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2026-06-03",
+          "rep": 1,
+          "seconds": 0.11847249999846099,
+          "rmse": 5.180997701547183,
+          "gap": 1.2980763131054118e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2026-06-03",
+          "rep": 1,
+          "seconds": 0.12465940000038245,
+          "rmse": 5.18099764514089,
+          "gap": 1.2985310604562983e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2026-06-03",
+          "rep": 1,
+          "seconds": 0.06871250000040163,
+          "rmse": 5.648099775164498,
+          "gap": 1.3010321708861738e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2026-06-03",
+          "rep": 1,
+          "seconds": 0.05351749999681488,
+          "rmse": 6.795468496948025,
+          "gap": 1.2930740922456607e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2026-06-03",
+          "rep": 1,
+          "seconds": 0.10342630000013742,
+          "rmse": 5.180997673809014,
+          "gap": 1.2948930816492066e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural43",
+          "day": "2026-06-03",
+          "rep": 2,
+          "seconds": 0.07173010000042268,
+          "rmse": 5.648099775164498,
+          "gap": 1.3010321708861738e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "neural42",
+          "day": "2026-06-03",
+          "rep": 2,
+          "seconds": 0.05222739999953774,
+          "rmse": 6.795468496948025,
+          "gap": 1.2930740922456607e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2026-06-03",
+          "rep": 2,
+          "seconds": 0.09867470000244793,
+          "rmse": 5.180997673809014,
+          "gap": 1.2948930816492066e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid43",
+          "day": "2026-06-03",
+          "rep": 2,
+          "seconds": 0.10652979999940726,
+          "rmse": 5.180997701547183,
+          "gap": 1.2980763131054118e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2026-06-03",
+          "rep": 2,
+          "seconds": 0.1306427999988955,
+          "rmse": 5.18099764514089,
+          "gap": 1.2985310604562983e-09,
+          "success": true,
+          "all_stages": true
+        }
+      ]
+    },
+    "evalshort-20261224T103524Z": {
+      "summary": {
+        "methods": {
+          "direct": {
+            "days": 6,
+            "complete": true,
+            "median_seconds": 0.46612939999977243,
+            "median_rmse": 4.493592393663764,
+            "worst_rmse": 6.340228195344866,
+            "final_success": true,
+            "all_stages": true,
+            "max_gap": 1.3421868061413988e-09
+          },
+          "hybrid42": {
+            "days": 6,
+            "complete": true,
+            "median_seconds": 0.4108923500025412,
+            "median_rmse": 4.493592557489739,
+            "worst_rmse": 6.340227976571236,
+            "final_success": true,
+            "all_stages": false,
+            "max_gap": 1.3443983704064522e-09
+          }
+        },
+        "passed": true,
+        "paired": {
+          "2024-07-23": {
+            "rmse": 0.9999999658545883,
+            "seconds": 1.3608739070086022
+          },
+          "2024-08-27": {
+            "rmse": 0.9999996345488853,
+            "seconds": 1.2871982450250152
+          },
+          "2024-09-24": {
+            "rmse": 1.0000000199857333,
+            "seconds": 0.8727272477051616
+          },
+          "2024-10-22": {
+            "rmse": 0.9999999280377182,
+            "seconds": 0.7659426972249149
+          },
+          "2024-11-26": {
+            "rmse": 0.9999999654943602,
+            "seconds": 0.8949384913045831
+          },
+          "2024-12-24": {
+            "rmse": 1.0000001189090264,
+            "seconds": 0.5843669920885376
+          }
+        }
+      },
+      "manifest": {
+        "plan": {
+          "seeds": [
+            42
+          ],
+          "repeat": 5,
+          "days": [
+            "2024-07-23",
+            "2024-08-27",
+            "2024-09-24",
+            "2024-10-22",
+            "2024-11-26",
+            "2024-12-24"
+          ],
+          "budget": 160,
+          "warm": 12,
+          "repeats": 5,
+          "seed": 42,
+          "criterion": "complete six dates, both exact stages converged on every repeat, median daily RMSE ratio <=1.05, lower median latency. Report paired per-date ratios and wins."
+        },
+        "raw": {
+          "2024-07-23": "6816b75273a327472d4451034fdfb8600fc42a793a2313c5b3b599ce1d831252",
+          "2024-08-27": "d6fe45d9285d1174c0b47d8c48832fae3c977c324bb96243ecae907beb71841d",
+          "2024-09-24": "a1d1560ea0aa90dab495c274675fa766119959b5669c34251407c6a22933d8c9",
+          "2024-10-22": "5a117c8e635c2cf59925f1b180640925e3981e04177df6e2f16ca55417baa1f9",
+          "2024-11-26": "eccc4475d825f7ee2409b34d0b11fa3aef6c00acbd0ef1f37d92ccffdf3d3151",
+          "2024-12-24": "fe224d068b61fc587c2aa94a3895a187d9c11a02fcc54011a98bec6835d49a89"
+        },
+        "models": {
+          "42": "00f461b9080eceb7e5750b5f7a4a0d076f6efc6ce57149812f061c9be1a4e58e"
+        },
+        "torch": "2.16.0+cpu",
+        "exploratory": false
+      },
+      "trials": [
+        {
+          "method": "direct",
+          "day": "2024-07-23",
+          "rep": 0,
+          "seconds": 0.4355017000052612,
+          "rmse": 5.819875909695557,
+          "gap": 1.3112817498495133e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-07-23",
+          "rep": 0,
+          "seconds": 0.7084611999962362,
+          "rmse": 5.8198757109734975,
+          "gap": 1.3078782501452224e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-07-23",
+          "rep": 1,
+          "seconds": 0.41753220000100555,
+          "rmse": 5.819875909695557,
+          "gap": 1.3112817498495133e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-07-23",
+          "rep": 1,
+          "seconds": 0.5926628999950481,
+          "rmse": 5.8198757109734975,
+          "gap": 1.3078782501452224e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-07-23",
+          "rep": 2,
+          "seconds": 0.5635579000008875,
+          "rmse": 5.8198757109734975,
+          "gap": 1.3078782501452224e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-07-23",
+          "rep": 2,
+          "seconds": 0.42770520000340184,
+          "rmse": 5.819875909695557,
+          "gap": 1.3112817498495133e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-07-23",
+          "rep": 3,
+          "seconds": 0.6018150999952923,
+          "rmse": 5.8198757109734975,
+          "gap": 1.3078782501452224e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-07-23",
+          "rep": 3,
+          "seconds": 0.46095019999484066,
+          "rmse": 5.819875909695557,
+          "gap": 1.3112817498495133e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-07-23",
+          "rep": 4,
+          "seconds": 0.44103590000304393,
+          "rmse": 5.819875909695557,
+          "gap": 1.3112817498495133e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-07-23",
+          "rep": 4,
+          "seconds": 0.5761539000013727,
+          "rmse": 5.8198757109734975,
+          "gap": 1.3078782501452224e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-08-27",
+          "rep": 0,
+          "seconds": 0.7681047000005492,
+          "rmse": 2.2857609938454875,
+          "gap": 7.709815008638543e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-08-27",
+          "rep": 0,
+          "seconds": 0.6385628999996698,
+          "rmse": 2.285761829179696,
+          "gap": 7.727969375537214e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-08-27",
+          "rep": 1,
+          "seconds": 0.9016512000016519,
+          "rmse": 2.2857609938454875,
+          "gap": 7.709815008638543e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-08-27",
+          "rep": 1,
+          "seconds": 0.5664926000026753,
+          "rmse": 2.285761829179696,
+          "gap": 7.727969375537214e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-08-27",
+          "rep": 2,
+          "seconds": 0.5611051000014413,
+          "rmse": 2.285761829179696,
+          "gap": 7.727969375537214e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-08-27",
+          "rep": 2,
+          "seconds": 0.722253499996441,
+          "rmse": 2.2857609938454875,
+          "gap": 7.709815008638543e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-08-27",
+          "rep": 3,
+          "seconds": 0.4475053999994998,
+          "rmse": 2.285761829179696,
+          "gap": 7.727969375537214e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-08-27",
+          "rep": 3,
+          "seconds": 0.6520975000021281,
+          "rmse": 2.2857609938454875,
+          "gap": 7.709815008638543e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-08-27",
+          "rep": 4,
+          "seconds": 0.6956657999980962,
+          "rmse": 2.2857609938454875,
+          "gap": 7.709815008638543e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-08-27",
+          "rep": 4,
+          "seconds": 0.5285587000034866,
+          "rmse": 2.285761829179696,
+          "gap": 7.727969375537214e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-09-24",
+          "rep": 0,
+          "seconds": 0.45063240000308724,
+          "rmse": 2.7226371679451713,
+          "gap": 6.817799658165313e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-09-24",
+          "rep": 0,
+          "seconds": 0.4536264999987907,
+          "rmse": 2.7226372223590714,
+          "gap": 6.800746632507071e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-09-24",
+          "rep": 1,
+          "seconds": 0.4685559999998077,
+          "rmse": 2.7226371679451713,
+          "gap": 6.817799658165313e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-09-24",
+          "rep": 1,
+          "seconds": 0.38016060000518337,
+          "rmse": 2.7226372223590714,
+          "gap": 6.800746632507071e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-09-24",
+          "rep": 2,
+          "seconds": 0.4090061999959289,
+          "rmse": 2.7226371679451713,
+          "gap": 6.817799658165313e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-09-24",
+          "rep": 2,
+          "seconds": 0.39273099999991246,
+          "rmse": 2.7226372223590714,
+          "gap": 6.800746632507071e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-09-24",
+          "rep": 3,
+          "seconds": 0.4190521000055014,
+          "rmse": 2.7226371679451713,
+          "gap": 6.817799658165313e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-09-24",
+          "rep": 3,
+          "seconds": 0.3711646999945515,
+          "rmse": 2.7226372223590714,
+          "gap": 6.800746632507071e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-09-24",
+          "rep": 4,
+          "seconds": 0.4356006999951205,
+          "rmse": 2.7226371679451713,
+          "gap": 6.817799658165313e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-09-24",
+          "rep": 4,
+          "seconds": 0.3788877999977558,
+          "rmse": 2.7226372223590714,
+          "gap": 6.800746632507071e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-10-22",
+          "rep": 0,
+          "seconds": 0.4560516999990796,
+          "rmse": 3.882225126327727,
+          "gap": 1.0113581083714962e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-10-22",
+          "rep": 0,
+          "seconds": 0.5765758999987156,
+          "rmse": 3.8822254057015257,
+          "gap": 1.0141434358956758e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-10-22",
+          "rep": 1,
+          "seconds": 0.5790816999942763,
+          "rmse": 3.8822254057015257,
+          "gap": 1.0141434358956758e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-10-22",
+          "rep": 1,
+          "seconds": 0.4097191000037128,
+          "rmse": 3.882225126327727,
+          "gap": 1.0113581083714962e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-10-22",
+          "rep": 2,
+          "seconds": 0.5965625999961048,
+          "rmse": 3.8822254057015257,
+          "gap": 1.0141434358956758e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-10-22",
+          "rep": 2,
+          "seconds": 0.42270519999874523,
+          "rmse": 3.882225126327727,
+          "gap": 1.0113581083714962e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-10-22",
+          "rep": 3,
+          "seconds": 0.5042826999997487,
+          "rmse": 3.8822254057015257,
+          "gap": 1.0141434358956758e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-10-22",
+          "rep": 3,
+          "seconds": 0.44162409999989904,
+          "rmse": 3.882225126327727,
+          "gap": 1.0113581083714962e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-10-22",
+          "rep": 4,
+          "seconds": 0.5685857999997097,
+          "rmse": 3.8822254057015257,
+          "gap": 1.0141434358956758e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-10-22",
+          "rep": 4,
+          "seconds": 0.49133859999710694,
+          "rmse": 3.882225126327727,
+          "gap": 1.0113581083714962e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-11-26",
+          "rep": 0,
+          "seconds": 0.310872100002598,
+          "rmse": 6.340227976571236,
+          "gap": 6.699281129840529e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-11-26",
+          "rep": 0,
+          "seconds": 0.31375950000074226,
+          "rmse": 6.340228195344866,
+          "gap": 6.66773303237278e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-11-26",
+          "rep": 1,
+          "seconds": 0.31780049999360926,
+          "rmse": 6.340228195344866,
+          "gap": 6.66773303237278e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-11-26",
+          "rep": 1,
+          "seconds": 0.28441190000012284,
+          "rmse": 6.340227976571236,
+          "gap": 6.699281129840529e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-11-26",
+          "rep": 2,
+          "seconds": 0.29774259999976493,
+          "rmse": 6.340228195344866,
+          "gap": 6.66773303237278e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-11-26",
+          "rep": 2,
+          "seconds": 0.28577930000028573,
+          "rmse": 6.340227976571236,
+          "gap": 6.699281129840529e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-11-26",
+          "rep": 3,
+          "seconds": 0.33099529999890365,
+          "rmse": 6.340228195344866,
+          "gap": 6.66773303237278e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-11-26",
+          "rep": 3,
+          "seconds": 0.2729040999984136,
+          "rmse": 6.340227976571236,
+          "gap": 6.699281129840529e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-11-26",
+          "rep": 4,
+          "seconds": 0.2803817000021809,
+          "rmse": 6.340227976571236,
+          "gap": 6.699281129840529e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-11-26",
+          "rep": 4,
+          "seconds": 0.3315848999991431,
+          "rmse": 6.340228195344866,
+          "gap": 6.66773303237278e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-12-24",
+          "rep": 0,
+          "seconds": 0.5791564999963157,
+          "rmse": 5.104959381626002,
+          "gap": 1.3421868061413988e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-12-24",
+          "rep": 0,
+          "seconds": 0.29023059999599354,
+          "rmse": 5.104959988651752,
+          "gap": 1.3443983704064522e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-12-24",
+          "rep": 1,
+          "seconds": 0.3056979999964824,
+          "rmse": 5.104959988651752,
+          "gap": 1.3443983704064522e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-12-24",
+          "rep": 1,
+          "seconds": 0.4165662999948836,
+          "rmse": 5.104959381626002,
+          "gap": 1.3421868061413988e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-12-24",
+          "rep": 2,
+          "seconds": 0.27806450000207406,
+          "rmse": 5.104959988651752,
+          "gap": 1.3443983704064522e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-12-24",
+          "rep": 2,
+          "seconds": 0.49665810000442434,
+          "rmse": 5.104959381626002,
+          "gap": 1.3421868061413988e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-12-24",
+          "rep": 3,
+          "seconds": 0.2997412999975495,
+          "rmse": 5.104959988651752,
+          "gap": 1.3443983704064522e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-12-24",
+          "rep": 3,
+          "seconds": 0.4681832999995095,
+          "rmse": 5.104959381626002,
+          "gap": 1.3421868061413988e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-12-24",
+          "rep": 4,
+          "seconds": 0.25890060000529047,
+          "rmse": 5.104959988651752,
+          "gap": 1.3443983704064522e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-12-24",
+          "rep": 4,
+          "seconds": 0.49766770000132965,
+          "rmse": 5.104959381626002,
+          "gap": 1.3421868061413988e-09,
+          "success": true,
+          "all_stages": true
+        }
+      ]
+    },
+    "evalshort-20261224T103703Z": {
+      "summary": {
+        "methods": {
+          "direct": {
+            "days": 6,
+            "complete": true,
+            "median_seconds": 0.5681406500007142,
+            "median_rmse": 4.493592393663764,
+            "worst_rmse": 6.340228195344866,
+            "final_success": true,
+            "all_stages": true,
+            "max_gap": 1.3421868061413988e-09
+          },
+          "hybrid42": {
+            "days": 6,
+            "complete": true,
+            "median_seconds": 0.49529115000405,
+            "median_rmse": 4.493592557489739,
+            "worst_rmse": 6.340227976571236,
+            "final_success": true,
+            "all_stages": false,
+            "max_gap": 1.3443983704064522e-09
+          }
+        },
+        "passed": true,
+        "paired": {
+          "2024-07-23": {
+            "rmse": 0.9999999658545883,
+            "seconds": 1.2887677714304147
+          },
+          "2024-08-27": {
+            "rmse": 0.9999996345488853,
+            "seconds": 1.353097532954341
+          },
+          "2024-09-24": {
+            "rmse": 1.0000000199857333,
+            "seconds": 0.9749053982340068
+          },
+          "2024-10-22": {
+            "rmse": 0.9999999280377182,
+            "seconds": 0.7766882534188208
+          },
+          "2024-11-26": {
+            "rmse": 0.9999999654943602,
+            "seconds": 1.1445472759606456
+          },
+          "2024-12-24": {
+            "rmse": 1.0000001189090264,
+            "seconds": 0.6034257997465505
+          }
+        }
+      },
+      "manifest": {
+        "plan": {
+          "seeds": [
+            42
+          ],
+          "repeat": 5,
+          "days": [
+            "2024-07-23",
+            "2024-08-27",
+            "2024-09-24",
+            "2024-10-22",
+            "2024-11-26",
+            "2024-12-24"
+          ],
+          "budget": 160,
+          "warm": 12,
+          "repeats": 5,
+          "seed": 42,
+          "criterion": "complete six dates, both exact stages converged on every repeat, median daily RMSE ratio <=1.05, lower median latency. Report paired per-date ratios and wins."
+        },
+        "raw": {
+          "2024-07-23": "6816b75273a327472d4451034fdfb8600fc42a793a2313c5b3b599ce1d831252",
+          "2024-08-27": "d6fe45d9285d1174c0b47d8c48832fae3c977c324bb96243ecae907beb71841d",
+          "2024-09-24": "a1d1560ea0aa90dab495c274675fa766119959b5669c34251407c6a22933d8c9",
+          "2024-10-22": "5a117c8e635c2cf59925f1b180640925e3981e04177df6e2f16ca55417baa1f9",
+          "2024-11-26": "eccc4475d825f7ee2409b34d0b11fa3aef6c00acbd0ef1f37d92ccffdf3d3151",
+          "2024-12-24": "fe224d068b61fc587c2aa94a3895a187d9c11a02fcc54011a98bec6835d49a89"
+        },
+        "models": {
+          "42": "00f461b9080eceb7e5750b5f7a4a0d076f6efc6ce57149812f061c9be1a4e58e"
+        },
+        "torch": "2.16.0+cpu",
+        "exploratory": false
+      },
+      "trials": [
+        {
+          "method": "direct",
+          "day": "2024-07-23",
+          "rep": 0,
+          "seconds": 0.4232514000032097,
+          "rmse": 5.819875909695557,
+          "gap": 1.3112817498495133e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-07-23",
+          "rep": 0,
+          "seconds": 0.5114407000000938,
+          "rmse": 5.8198757109734975,
+          "gap": 1.3078782501452224e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-07-23",
+          "rep": 1,
+          "seconds": 0.3995387000031769,
+          "rmse": 5.819875909695557,
+          "gap": 1.3112817498495133e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-07-23",
+          "rep": 1,
+          "seconds": 0.5603916999971261,
+          "rmse": 5.8198757109734975,
+          "gap": 1.3078782501452224e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-07-23",
+          "rep": 2,
+          "seconds": 0.5114795000044978,
+          "rmse": 5.8198757109734975,
+          "gap": 1.3078782501452224e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-07-23",
+          "rep": 2,
+          "seconds": 0.3807622000022093,
+          "rmse": 5.819875909695557,
+          "gap": 1.3112817498495133e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-07-23",
+          "rep": 3,
+          "seconds": 0.5149126000032993,
+          "rmse": 5.8198757109734975,
+          "gap": 1.3078782501452224e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-07-23",
+          "rep": 3,
+          "seconds": 0.3892039999991539,
+          "rmse": 5.819875909695557,
+          "gap": 1.3112817498495133e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-07-23",
+          "rep": 4,
+          "seconds": 0.44730819999676896,
+          "rmse": 5.819875909695557,
+          "gap": 1.3112817498495133e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-07-23",
+          "rep": 4,
+          "seconds": 0.5952824000050896,
+          "rmse": 5.8198757109734975,
+          "gap": 1.3078782501452224e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-08-27",
+          "rep": 0,
+          "seconds": 0.8773046000060276,
+          "rmse": 2.2857609938454875,
+          "gap": 7.709815008638543e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-08-27",
+          "rep": 0,
+          "seconds": 0.5412357000022894,
+          "rmse": 2.285761829179696,
+          "gap": 7.727969375537214e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-08-27",
+          "rep": 1,
+          "seconds": 0.6931180999963544,
+          "rmse": 2.2857609938454875,
+          "gap": 7.709815008638543e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-08-27",
+          "rep": 1,
+          "seconds": 0.632312699999602,
+          "rmse": 2.285761829179696,
+          "gap": 7.727969375537214e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-08-27",
+          "rep": 2,
+          "seconds": 0.9221061999996891,
+          "rmse": 2.285761829179696,
+          "gap": 7.727969375537214e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-08-27",
+          "rep": 2,
+          "seconds": 0.9083925000013551,
+          "rmse": 2.2857609938454875,
+          "gap": 7.709815008638543e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-08-27",
+          "rep": 3,
+          "seconds": 0.7106878999984474,
+          "rmse": 2.285761829179696,
+          "gap": 7.727969375537214e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-08-27",
+          "rep": 3,
+          "seconds": 0.8341015000041807,
+          "rmse": 2.2857609938454875,
+          "gap": 7.709815008638543e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-08-27",
+          "rep": 4,
+          "seconds": 1.0346878999989713,
+          "rmse": 2.2857609938454875,
+          "gap": 7.709815008638543e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-08-27",
+          "rep": 4,
+          "seconds": 0.6483675999988918,
+          "rmse": 2.285761829179696,
+          "gap": 7.727969375537214e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-09-24",
+          "rep": 0,
+          "seconds": 0.5525505000041449,
+          "rmse": 2.7226371679451713,
+          "gap": 6.817799658165313e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-09-24",
+          "rep": 0,
+          "seconds": 0.46804490000067744,
+          "rmse": 2.7226372223590714,
+          "gap": 6.800746632507071e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-09-24",
+          "rep": 1,
+          "seconds": 0.530502699999488,
+          "rmse": 2.7226371679451713,
+          "gap": 6.817799658165313e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-09-24",
+          "rep": 1,
+          "seconds": 0.4756697000048007,
+          "rmse": 2.7226372223590714,
+          "gap": 6.800746632507071e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-09-24",
+          "rep": 2,
+          "seconds": 0.4776421999995364,
+          "rmse": 2.7226371679451713,
+          "gap": 6.817799658165313e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-09-24",
+          "rep": 2,
+          "seconds": 0.4910659000015585,
+          "rmse": 2.7226372223590714,
+          "gap": 6.800746632507071e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-09-24",
+          "rep": 3,
+          "seconds": 0.48084579999704147,
+          "rmse": 2.7226371679451713,
+          "gap": 6.817799658165313e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-09-24",
+          "rep": 3,
+          "seconds": 0.46114790000137873,
+          "rmse": 2.7226372223590714,
+          "gap": 6.800746632507071e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-09-24",
+          "rep": 4,
+          "seconds": 0.48791370000253664,
+          "rmse": 2.7226371679451713,
+          "gap": 6.817799658165313e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-09-24",
+          "rep": 4,
+          "seconds": 0.5174514999962412,
+          "rmse": 2.7226372223590714,
+          "gap": 6.800746632507071e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-10-22",
+          "rep": 0,
+          "seconds": 0.550659699998505,
+          "rmse": 3.882225126327727,
+          "gap": 1.0113581083714962e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-10-22",
+          "rep": 0,
+          "seconds": 0.8697597999998834,
+          "rmse": 3.8822254057015257,
+          "gap": 1.0141434358956758e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-10-22",
+          "rep": 1,
+          "seconds": 0.7089841999986675,
+          "rmse": 3.8822254057015257,
+          "gap": 1.0141434358956758e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-10-22",
+          "rep": 1,
+          "seconds": 0.5796962999957032,
+          "rmse": 3.882225126327727,
+          "gap": 1.0113581083714962e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-10-22",
+          "rep": 2,
+          "seconds": 0.6446253000030993,
+          "rmse": 3.8822254057015257,
+          "gap": 1.0141434358956758e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-10-22",
+          "rep": 2,
+          "seconds": 0.5568046000043978,
+          "rmse": 3.882225126327727,
+          "gap": 1.0113581083714962e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-10-22",
+          "rep": 3,
+          "seconds": 0.5982062999974005,
+          "rmse": 3.8822254057015257,
+          "gap": 1.0141434358956758e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-10-22",
+          "rep": 3,
+          "seconds": 0.2941385000012815,
+          "rmse": 3.882225126327727,
+          "gap": 1.0113581083714962e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-10-22",
+          "rep": 4,
+          "seconds": 0.711422100001073,
+          "rmse": 3.8822254057015257,
+          "gap": 1.0141434358956758e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-10-22",
+          "rep": 4,
+          "seconds": 0.4473627000043052,
+          "rmse": 3.882225126327727,
+          "gap": 1.0113581083714962e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-11-26",
+          "rep": 0,
+          "seconds": 0.24428530000295723,
+          "rmse": 6.340227976571236,
+          "gap": 6.699281129840529e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-11-26",
+          "rep": 0,
+          "seconds": 0.22695950000343146,
+          "rmse": 6.340228195344866,
+          "gap": 6.66773303237278e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-11-26",
+          "rep": 1,
+          "seconds": 0.2348554000054719,
+          "rmse": 6.340228195344866,
+          "gap": 6.66773303237278e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-11-26",
+          "rep": 1,
+          "seconds": 0.25704119999863906,
+          "rmse": 6.340227976571236,
+          "gap": 6.699281129840529e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-11-26",
+          "rep": 2,
+          "seconds": 0.39684110000234796,
+          "rmse": 6.340228195344866,
+          "gap": 6.66773303237278e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-11-26",
+          "rep": 2,
+          "seconds": 0.5937416000015219,
+          "rmse": 6.340227976571236,
+          "gap": 6.699281129840529e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-11-26",
+          "rep": 3,
+          "seconds": 0.48138140000082785,
+          "rmse": 6.340228195344866,
+          "gap": 6.66773303237278e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-11-26",
+          "rep": 3,
+          "seconds": 0.46139620000030845,
+          "rmse": 6.340227976571236,
+          "gap": 6.699281129840529e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-11-26",
+          "rep": 4,
+          "seconds": 0.4542033999969135,
+          "rmse": 6.340227976571236,
+          "gap": 6.699281129840529e-10,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-11-26",
+          "rep": 4,
+          "seconds": 0.5206962000011117,
+          "rmse": 6.340228195344866,
+          "gap": 6.66773303237278e-10,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "direct",
+          "day": "2024-12-24",
+          "rep": 0,
+          "seconds": 0.7740650000050664,
+          "rmse": 5.104959381626002,
+          "gap": 1.3421868061413988e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-12-24",
+          "rep": 0,
+          "seconds": 0.47311630000331206,
+          "rmse": 5.104959988651752,
+          "gap": 1.3443983704064522e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-12-24",
+          "rep": 1,
+          "seconds": 0.5617312000031234,
+          "rmse": 5.104959988651752,
+          "gap": 1.3443983704064522e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-12-24",
+          "rep": 1,
+          "seconds": 0.7840504999985569,
+          "rmse": 5.104959381626002,
+          "gap": 1.3421868061413988e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-12-24",
+          "rep": 2,
+          "seconds": 0.4484630000006291,
+          "rmse": 5.104959988651752,
+          "gap": 1.3443983704064522e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-12-24",
+          "rep": 2,
+          "seconds": 0.7282517999992706,
+          "rmse": 5.104959381626002,
+          "gap": 1.3421868061413988e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-12-24",
+          "rep": 3,
+          "seconds": 0.4799408999970183,
+          "rmse": 5.104959988651752,
+          "gap": 1.3443983704064522e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-12-24",
+          "rep": 3,
+          "seconds": 0.8065434000018286,
+          "rmse": 5.104959381626002,
+          "gap": 1.3421868061413988e-09,
+          "success": true,
+          "all_stages": true
+        },
+        {
+          "method": "hybrid42",
+          "day": "2024-12-24",
+          "rep": 4,
+          "seconds": 0.4300555000008899,
+          "rmse": 5.104959988651752,
+          "gap": 1.3443983704064522e-09,
+          "success": true,
+          "all_stages": false
+        },
+        {
+          "method": "direct",
+          "day": "2024-12-24",
+          "rep": 4,
+          "seconds": 0.8220848000055412,
+          "rmse": 5.104959381626002,
+          "gap": 1.3421868061413988e-09,
+          "success": true,
+          "all_stages": true
+        }
+      ]
+    }
+  }
+}
