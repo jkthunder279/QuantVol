@@ -1,5 +1,7 @@
 # QuantVol
 
+[![Build and test](https://github.com/jkthunder279/QuantVol/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/jkthunder279/QuantVol/actions/workflows/test.yml)
+
 **Can a neural network speed up Heston calibration without sacrificing pricing accuracy?** QuantVol tests this on historical NIFTY options. It fits the model on a subset of strikes, then independently reprices the remaining strikes with QuantLib.
 
 [Research paper (PDF)](paper/QuantVol-research.pdf) | [300 recorded trials](docs/broad_results.json) | [Learning notebooks](notebooks) | [Installation](docs/17_installation_and_usage.md)
@@ -28,9 +30,11 @@ python -I scripts/verify_results.py
 
 ## Run the dashboard
 
-With Docker Compose, start the FastAPI server and built React dashboard together.
+Clone the repository and start the FastAPI server and built React dashboard together with Docker Compose.
 
 ```sh
+git clone https://github.com/jkthunder279/QuantVol.git
+cd QuantVol
 docker compose up --build
 ```
 
@@ -43,6 +47,8 @@ python -m pip install -r requirements.txt
 python -m pytest -q
 python -m quantvol price black-scholes --s 100 --k 100 --r .05
 ```
+
+On the [verified Ubuntu build](https://github.com/jkthunder279/QuantVol/actions/runs/51902973856), 60 tests passed and three required private archives. The local suite passed all 63. The container check starts without market data, loads the dashboard assets, and checks an analytical option price.
 
 ## Explore the research
 

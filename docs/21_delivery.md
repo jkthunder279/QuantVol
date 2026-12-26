@@ -30,4 +30,4 @@ Each row points to an implementation or a saved research artifact. Experimental 
 
 ## Limits
 
-The primary neural accuracy threshold failed. The hybrid method met its separate follow-up criterion on a small sample. Zero flags on finite synthetic grids cannot establish arbitrage freedom. The Docker and hosted Actions jobs need execution on a suitable runner. See [the issue log](../PROBLEMS.md).
+The primary neural accuracy threshold failed. The hybrid method met its separate follow-up criterion on a small sample. Zero flags on finite synthetic grids cannot establish arbitrage freedom. The [hosted Python, C++, frontend and Docker checks](https://github.com/jkthunder279/QuantVol/actions/runs/51902973856) passed on Ubuntu. Three archive-dependent tests run locally. See [the issue log](../PROBLEMS.md).
