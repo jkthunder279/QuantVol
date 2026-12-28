@@ -34,6 +34,10 @@ python -I scripts/verify_results.py
 
 ## Run the dashboard
 
+[Deploy the live pricing application on Render](https://render.com/deploy?repo=https://github.com/jkthunder279/QuantVol)
+
+The blueprint builds the React and FastAPI Docker image on a free web service. After deployment, open the service URL for the dashboard or append `/docs` for the API. Historical calibration views require locally supplied archives and model checkpoints.
+
 Clone the repository and start the FastAPI server and built React dashboard together with Docker Compose.
 
 ```sh

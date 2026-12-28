@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: quantvol
+    runtime: docker
+    plan: free
+    repo: https://github.com/jkthunder279/QuantVol
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"

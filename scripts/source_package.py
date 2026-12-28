@@ -14,7 +14,7 @@ paper/*.tex paper/QuantVol-research.pdf docs/.nojekyll docs/index.html docs/stud
 configs/research.yaml configs/holdout24.json configs/holdout26.json
 configs/refinement.json configs/tuesday24.json configs/later26_plan.json configs/later26.json notebooks/*.ipynb
 .github/workflows/test.yml requirements.txt requirements-win-py312.lock pyproject.toml
-Dockerfile docker-compose.yml .gitignore .dockerignore .env.example
+Dockerfile docker-compose.yml render.yaml .gitignore .dockerignore .env.example
 README.md LEARNING_LOG.md PROBLEMS.md RESEARCH.md
 """.split()
 
